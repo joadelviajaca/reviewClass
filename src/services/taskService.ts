@@ -1,5 +1,5 @@
 import type { NewTask, Task, TaskStatus } from '../interfaces/task';
-const BaseURL = 'http://localhost/3000/tasks';
+const BaseURL = 'http://localhost:3000/tasks';
 
 function getTasks(): Promise<Task[]> {
     return fetch(BaseURL).then(response => response.json())

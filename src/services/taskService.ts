@@ -1,5 +1,5 @@
 import type { NewTask, Task, TaskStatus } from '../interfaces/task';
-const BaseURL = 'http://localhost/3000/tasks';
+const BaseURL = 'http://localhost:3000/tasks';
 
 function getTasks(): Promise<Task[]> {
     return fetch(BaseURL).then(response => response.json())
@@ -19,4 +19,10 @@ const updateTaskStatus = async (id: string, newStatus: TaskStatus): Promise<Task
     return response.json();
 }
 
-export { getTasks, createTask, deleteTask, updateTaskStatus }
+const getTaskById = async (id: string): Promise<Task> => {
+  const response = await fetch(`${BaseURL}/${id}`);
+  if (!response.ok) throw new Error("Tarea no encontrada");
+  return response.json();
+};
+
+export { getTasks, createTask, deleteTask, updateTaskStatus, getTaskById }

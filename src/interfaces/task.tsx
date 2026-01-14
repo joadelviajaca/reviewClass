@@ -7,6 +7,6 @@ export interface Task {
 }
 
 export type TaskStatus = 'pending' | 'in-progress' | 'completed';
-type TaskPriority = 'low' | 'medium' | 'high';
+export type TaskPriority = 'low' | 'medium' | 'high';
 
 export type NewTask =  Omit<Task,'id'>;
